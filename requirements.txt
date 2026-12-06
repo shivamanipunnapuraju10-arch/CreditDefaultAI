@@ -1,9 +1,13 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+SQLAlchemy==2.1.9
+PyMySQL==1.2.4
+python-dotenv==1.2.4
+
 Flask
 flask-cors
 joblib
 numpy
 pandas
 scikit-learn==1.9.0
-pyngrok
 xlrd
-gunicorn
