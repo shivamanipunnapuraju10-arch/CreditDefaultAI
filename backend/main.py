@@ -9,7 +9,7 @@ import joblib
 import numpy as np
 
 from .schemas import PredictionInput
-from .database import get_db
+from .database import get_db, engine, Base
 from .models import Customer, PredictionResult
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,6 +29,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# Automatically create MySQL tables when the application starts
+@app.on_event("startup")
+def create_database_tables():
+    Base.metadata.create_all(bind=engine)
+    print("Database tables checked/created successfully.")
+
 
 # Load reduced 10-feature model
 model = joblib.load(MODEL_DIR / "random_forest_reduced.pkl")
@@ -76,6 +84,7 @@ def predict(input_data: PredictionInput, db: Session = Depends(get_db)):
         )
 
         customer_name = input_data.customer_name.strip() or "Guest"
+
         email = (
             input_data.email.strip()
             if input_data.email and input_data.email.strip()
