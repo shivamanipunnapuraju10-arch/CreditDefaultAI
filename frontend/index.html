@@ -9,8 +9,8 @@
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#f5f7f9;color:#263442}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:#f3f6f8;color:#263442;margin:0;font-family:Arial,Helvetica,sans-serif}
 .container{max-width:1250px;margin:auto;padding:25px}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:#fff;border-bottom:1px solid #e5e9ed}
 .brand{display:flex;align-items:center;gap:12px}
@@ -18,30 +18,48 @@ body{background:#f5f7f9;color:#263442}
 .brand h2{margin:0}
 .brand span,.system-status{font-size:12px;color:#71808d}
 .status-dot{display:inline-block;width:8px;height:8px;background:#299b70;border-radius:50%;margin-right:6px}
-.welcome{display:flex;justify-content:space-between;align-items:center;margin:30px 0}
-.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#71808d}
+
+.welcome{
+position:relative;overflow:hidden;
+display:flex;justify-content:space-between;align-items:center;
+margin:30px 0;padding:36px;border-radius:15px;
+background:linear-gradient(115deg,#17364b,#294f67 65%,#416d83);
+color:white;box-shadow:0 8px 24px rgba(30,60,80,.12)
+}
+.welcome:after{
+content:"";position:absolute;width:330px;height:330px;
+border:1px solid rgba(255,255,255,.12);
+border-radius:50%;right:12%;top:-180px;
+box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)
+}
+.welcome-content,.model-badge{position:relative;z-index:1}
+.welcome .eyebrow{color:#b8d0dc}
 .welcome h1{font-size:30px;margin:8px 0}
-.model-badge,.step-badge{background:#eaf0f4;padding:12px 16px;border-radius:9px;font-size:12px}
-.model-badge strong{display:block;margin-top:5px}
+.welcome p{color:#d5e1e8;font-size:14px}
+.model-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:16px 20px;border-radius:10px;font-size:12px;min-width:170px}
+.model-badge strong{display:block;margin:7px 0;color:white;font-size:17px}
+.model-badge small{color:#d5e1e8}
+
+.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#71808d}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
-.stat-card,.card,.chart-card,.stakeholder-card,.info-card{background:white;border:1px solid #e5e9ed;border-radius:12px;padding:21px}
+.stat-card,.card,.chart-card,.info-card{background:white;border:1px solid #e5e9ed;border-radius:12px;padding:21px}
+.stat-card{box-shadow:0 3px 12px rgba(30,50,70,.025);border-top:3px solid #527b91}
 .stat-card span{font-size:13px;color:#71808d}
-.stat-card h3{font-size:28px;margin:12px 0 0}
+.stat-card h3{font-size:28px;margin:12px 0 0;color:#203d50}
 .section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
 .section-heading h2{margin:5px 0}
 .section-heading p{font-size:13px;color:#71808d}
-.card{margin:25px 0}
-.analytics-grid,.stakeholder-grid,.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.chart-card h3,.stakeholder-card h3{margin-top:0}
-.chart-card p,.stakeholder-card p,.info-card p{font-size:13px;color:#71808d;line-height:1.6}
-.graph-area{height:230px;display:flex;align-items:center;justify-content:center}
+.card{margin:25px 0;box-shadow:0 3px 14px rgba(30,50,70,.025)}
+.step-badge{background:#eaf0f4;padding:12px 16px;border-radius:9px;font-size:12px;color:#466477}
+
+.analytics-grid,.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chart-card h3{margin-top:0}
+.chart-card p,.info-card p{font-size:13px;color:#71808d;line-height:1.6}
+.chart-card{background:#fbfcfd}
+.graph-area{height:230px;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .graph-area svg{width:100%;height:100%}
 .graph-empty{font-size:13px;color:#89939d}
-.graph-label{fill:#687580;font-size:11px}
-.graph-value{fill:#34414c;font-size:11px;font-weight:600}
-.stakeholder-card{border-top:3px solid #527b91}
-.stakeholder-card .role{font-size:11px;letter-spacing:1px;color:#527b91;font-weight:bold}
-.info-card strong{font-size:24px;display:block;margin:10px 0}
+
 .alert-list{display:grid;gap:10px}
 .alert-item{padding:14px;border:1px solid #f0ded8;background:#fff9f7;border-radius:8px}
 .alert-item strong{display:block;margin-bottom:5px}
@@ -50,32 +68,41 @@ body{background:#f5f7f9;color:#263442}
 .pill-high{background:#fce8e4;color:#a63d2b}
 .pill-low{background:#e5f3ed;color:#267454}
 .pill-review{background:#fff1d9;color:#986313}
+
+.info-card{background:#fbfcfd}
+.info-card strong{font-size:24px;display:block;margin:10px 0;color:#294c62}
 .table-wrapper{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{padding:13px;text-align:left;border-bottom:1px solid #e8edf0;font-size:13px}
 th{color:#71808d;background:#f8fafb}
 .secondary-button{padding:10px 15px;border:1px solid #ccd5dc;background:#fff;border-radius:7px;cursor:pointer}
+.secondary-button:hover{background:#edf3f6}
+
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .form-group{display:flex;flex-direction:column;gap:7px}
 .form-group label{font-size:13px;font-weight:600}
-.form-group input{padding:12px;border:1px solid #d9e0e5;border-radius:7px;width:100%}
+.form-group input{padding:12px;border:1px solid #d9e0e5;border-radius:7px;width:100%;font-size:14px}
+.form-group input:focus{outline:none;border-color:#527b91;box-shadow:0 0 0 3px rgba(82,123,145,.1)}
 .form-subheading{margin:20px 0 15px}
 .helper-text{font-size:13px;color:#71808d}
 .divider{height:1px;background:#e5e9ed;margin:25px 0}
 .form-footer{display:flex;justify-content:space-between;align-items:center;margin-top:25px}
 .form-footer p{font-size:12px;color:#71808d}
 .form-footer button{background:#203d50;color:#fff;border:0;padding:13px 22px;border-radius:7px;cursor:pointer}
+.form-footer button:hover{background:#31566d}
 .result-card{display:none}
 footer{text-align:center;padding:25px;color:#71808d;font-size:12px}
 footer span{display:block;margin-top:7px}
+
 @media(max-width:850px){
 .stats{grid-template-columns:repeat(2,1fr)}
-.analytics-grid,.stakeholder-grid,.summary-grid{grid-template-columns:1fr 1fr}
+.analytics-grid,.summary-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:550px){
 .container{padding:14px}
-.welcome{align-items:flex-start;flex-direction:column;gap:15px}
-.stats,.analytics-grid,.stakeholder-grid,.summary-grid,.form-grid{grid-template-columns:1fr}
+.welcome{align-items:flex-start;flex-direction:column;gap:15px;padding:25px}
+.welcome h1{font-size:24px}
+.stats,.analytics-grid,.summary-grid,.form-grid{grid-template-columns:1fr}
 .section-heading{align-items:flex-start;flex-direction:column}
 .form-footer{align-items:flex-start;flex-direction:column;gap:12px}
 }
@@ -85,306 +112,242 @@ footer span{display:block;margin-top:7px}
 <body>
 
 <header class="topbar">
-    <div class="brand">
-        <div class="brand-icon">CR</div>
-        <div>
-            <h2>CreditRisk</h2>
-            <span>Credit Intelligence System</span>
-        </div>
-    </div>
-    <div class="system-status"><span class="status-dot"></span>System Online</div>
+<div class="brand">
+<div class="brand-icon">CR</div>
+<div>
+<h2>CreditRisk</h2>
+<span>Credit Intelligence System</span>
+</div>
+</div>
+<div class="system-status"><span class="status-dot"></span>System Online</div>
 </header>
 
 <main class="container">
 
-<section class="welcome">
-    <div>
-        <p class="eyebrow">CREDIT RISK MANAGEMENT</p>
-        <h1>Executive Risk Dashboard</h1>
-        <p>Machine learning-powered credit risk assessment and customer governance.</p>
-    </div>
-    <div class="model-badge">
-        <span>ACTIVE MODEL</span>
-        <strong>Random Forest</strong>
-        <small>10 Selected Features</small>
-    </div>
+<section class="welcome" id="overview">
+<div class="welcome-content">
+<p class="eyebrow">CREDIT RISK MANAGEMENT</p>
+<h1>Executive Risk Dashboard</h1>
+<p>Machine learning-powered credit risk assessment and customer governance.</p>
+</div>
+<div class="model-badge">
+<span>ACTIVE MODEL</span>
+<strong>Random Forest</strong>
+<small>10 Selected Features</small>
+</div>
 </section>
 
-<!-- EXECUTIVE DASHBOARD -->
 <section class="stats">
-    <div class="stat-card">
-        <span>Total Customers Evaluated</span>
-        <h3 id="totalPredictions">Loading...</h3>
-    </div>
-    <div class="stat-card">
-        <span>Potential Defaults</span>
-        <h3 id="potentialDefaults">Loading...</h3>
-    </div>
-    <div class="stat-card">
-        <span>No Default Cases</span>
-        <h3 id="noDefaults">Loading...</h3>
-    </div>
-    <div class="stat-card">
-        <span>Average Default Risk</span>
-        <h3 id="averageRisk">Loading...</h3>
-    </div>
+<div class="stat-card"><span>Total Customers Evaluated</span><h3 id="totalPredictions">Loading...</h3></div>
+<div class="stat-card"><span>Potential Defaults</span><h3 id="potentialDefaults">Loading...</h3></div>
+<div class="stat-card"><span>No Default Cases</span><h3 id="noDefaults">Loading...</h3></div>
+<div class="stat-card"><span>Average Default Risk</span><h3 id="averageRisk">Loading...</h3></div>
 </section>
 
-<!-- STAKEHOLDER OVERVIEW -->
-<section class="card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">STAKEHOLDER MANAGEMENT</p>
-            <h2>Who Uses This System?</h2>
-            <p>Key stakeholders and the information they receive from the application.</p>
-        </div>
-        <span class="step-badge">GOVERNANCE</span>
-    </div>
+<!-- SINGLE PROJECT STAKEHOLDER -->
+<section class="card" id="stakeholders">
+<div class="section-heading">
+<div>
+<p class="eyebrow">PROJECT STAKEHOLDER</p>
+<h2>Who Uses This System?</h2>
+<p>The primary stakeholder involved in credit risk assessment.</p>
+</div>
+<span class="step-badge">KEY STAKEHOLDER</span>
+</div>
 
-    <div class="stakeholder-grid">
-        <div class="stakeholder-card">
-            <span class="role">STAKEHOLDER 01</span>
-            <h3>Credit Risk Officer</h3>
-            <p>Reviews potential default customers, prediction probabilities and customer assessment history.</p>
-            <strong>System support: Risk Alerts & Customer Records</strong>
-        </div>
-        <div class="stakeholder-card">
-            <span class="role">STAKEHOLDER 02</span>
-            <h3>Bank Manager</h3>
-            <p>Monitors overall customer risk, prediction statistics and portfolio-level trends.</p>
-            <strong>System support: Executive Dashboard</strong>
-        </div>
-        <div class="stakeholder-card">
-            <span class="role">STAKEHOLDER 03</span>
-            <h3>Data Analyst</h3>
-            <p>Evaluates machine learning performance and studies prediction outcomes.</p>
-            <strong>System support: Model Performance & Cost Analysis</strong>
-        </div>
-        <div class="stakeholder-card">
-            <span class="role">STAKEHOLDER 04</span>
-            <h3>Auditor / Compliance Officer</h3>
-            <p>Reviews previously stored assessments and checks prediction records.</p>
-            <strong>System support: Prediction History</strong>
-        </div>
-        <div class="stakeholder-card">
-            <span class="role">STAKEHOLDER 05</span>
-            <h3>Customer / Borrower</h3>
-            <p>Expects fair assessment, responsible handling of financial information and human oversight.</p>
-            <strong>System support: Consistent Risk Assessment</strong>
-        </div>
-        <div class="stakeholder-card">
-            <span class="role">STAKEHOLDER 06</span>
-            <h3>System Administrator</h3>
-            <p>Maintains the application, database connectivity and machine learning model deployment.</p>
-            <strong>System support: FastAPI & MySQL</strong>
-        </div>
-    </div>
+<div class="summary-grid">
+<div class="info-card">
+<p class="eyebrow">PRIMARY STAKEHOLDER</p>
+<h3>Customer / Credit Card Holder</h3>
+<p>
+Expects fair credit risk assessment, responsible handling
+of personal financial information and transparent decisions.
+</p>
+<strong>System Support: Fair Risk Assessment</strong>
+</div>
+</div>
 </section>
 
-<!-- ANALYTICS -->
-<section class="card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">DATA-DRIVEN INSIGHTS</p>
-            <h2>Portfolio Risk Analytics</h2>
-            <p>Visual overview of saved customer assessments and model performance.</p>
-        </div>
-        <span class="step-badge">LIVE DATA</span>
-    </div>
+<section class="card" id="analytics">
+<div class="section-heading">
+<div>
+<p class="eyebrow">DATA-DRIVEN INSIGHTS</p>
+<h2>Portfolio Risk Analytics</h2>
+<p>Visual overview of saved customer assessments and model performance.</p>
+</div>
+<span class="step-badge">LIVE DATA</span>
+</div>
 
-    <div class="analytics-grid">
-        <div class="chart-card">
-            <h3>Prediction Distribution</h3>
-            <p>Potential defaults compared with no-default cases.</p>
-            <div class="graph-area" id="predictionGraph">
-                <span class="graph-empty">Loading chart...</span>
-            </div>
-        </div>
-        <div class="chart-card">
-            <h3>Default Risk Distribution</h3>
-            <p>Distribution of saved customer risk probabilities.</p>
-            <div class="graph-area" id="riskGraph">
-                <span class="graph-empty">Loading chart...</span>
-            </div>
-        </div>
-        <div class="chart-card">
-            <h3>Model Performance</h3>
-            <p>Reduced Random Forest test evaluation metrics.</p>
-            <div class="graph-area" id="performanceGraph">
-                <span class="graph-empty">Loading chart...</span>
-            </div>
-        </div>
-    </div>
+<div class="analytics-grid">
+<div class="chart-card">
+<h3>📈 Prediction Distribution</h3>
+<p>Potential defaults compared with no-default cases.</p>
+<div class="graph-area" id="predictionGraph"><span class="graph-empty">Loading chart...</span></div>
+</div>
+<div class="chart-card">
+<h3>📊 Default Risk Distribution</h3>
+<p>Distribution of saved customer risk probabilities.</p>
+<div class="graph-area" id="riskGraph"><span class="graph-empty">Loading chart...</span></div>
+</div>
+<div class="chart-card">
+<h3>🎯 Model Performance</h3>
+<p>Reduced Random Forest test evaluation metrics.</p>
+<div class="graph-area" id="performanceGraph"><span class="graph-empty">Loading chart...</span></div>
+</div>
+</div>
 </section>
 
-<!-- CUSTOMER ALERTS -->
-<section class="card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">OFFICER OVERSIGHT</p>
-            <h2>Potential Default Alerts</h2>
-            <p>Customers whose saved prediction is at or above the 31% decision threshold.</p>
-        </div>
-        <span class="step-badge">RISK MONITORING</span>
-    </div>
-    <div class="alert-list" id="alertList">
-        <p class="graph-empty">Loading customer alerts...</p>
-    </div>
+<section class="card" id="alerts">
+<div class="section-heading">
+<div>
+<p class="eyebrow">CUSTOMER RISK MONITORING</p>
+<h2>Potential Default Alerts</h2>
+<p>Saved customer predictions at or above the 31% decision threshold.</p>
+</div>
+<span class="step-badge">RISK MONITORING</span>
+</div>
+<div class="alert-list" id="alertList"><p class="graph-empty">Loading customer alerts...</p></div>
 </section>
 
-<!-- COST ANALYSIS -->
-<section class="card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">DECISION SUPPORT</p>
-            <h2>Cost-Sensitive Analysis</h2>
-            <p>Why the model uses a cost-sensitive decision threshold.</p>
-        </div>
-        <span class="step-badge">MODEL POLICY</span>
-    </div>
+<section class="card" id="cost-analysis">
+<div class="section-heading">
+<div>
+<p class="eyebrow">DECISION SUPPORT</p>
+<h2>Cost-Sensitive Analysis</h2>
+<p>Why the model uses a cost-sensitive decision threshold.</p>
+</div>
+<span class="step-badge">MODEL POLICY</span>
+</div>
 
-    <div class="summary-grid">
-        <div class="info-card">
-            <span>False Negative Cost</span>
-            <strong>5 Units</strong>
-            <p>Illustrative penalty when an actual default is incorrectly predicted as No Default.</p>
-        </div>
-        <div class="info-card">
-            <span>False Positive Cost</span>
-            <strong>1 Unit</strong>
-            <p>Illustrative penalty when a non-default case is incorrectly predicted as Potential Default.</p>
-        </div>
-        <div class="info-card">
-            <span>Decision Threshold</span>
-            <strong>31%</strong>
-            <p>Selected probability threshold for the project's cost-sensitive classification.</p>
-        </div>
-    </div>
-
-    <p class="helper-text" style="margin-top:18px">
-        Model test evaluation: illustrative total classification cost = 3,370 units.
-        These are experimental cost assumptions, not actual bank losses or IFRS 9 provisions.
-    </p>
+<div class="summary-grid">
+<div class="info-card">
+<span>False Negative Cost</span>
+<strong>5 Units</strong>
+<p>Illustrative penalty when an actual default is incorrectly predicted as No Default.</p>
+</div>
+<div class="info-card">
+<span>False Positive Cost</span>
+<strong>1 Unit</strong>
+<p>Illustrative penalty when a non-default case is incorrectly predicted as Potential Default.</p>
+</div>
+<div class="info-card">
+<span>Decision Threshold</span>
+<strong>31%</strong>
+<p>Selected probability threshold for the project's cost-sensitive classification.</p>
+</div>
+</div>
+<p class="helper-text" style="margin-top:18px">
+Model test evaluation: illustrative total classification cost = 3,370 units.
+These are experimental cost assumptions, not actual bank losses or IFRS 9 provisions.
+</p>
 </section>
 
-<!-- NEW CUSTOMER ASSESSMENT -->
-<section class="card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">NEW ASSESSMENT</p>
-            <h2>Customer Information</h2>
-            <p>Enter customer details and selected financial information.</p>
-        </div>
-        <span class="step-badge">01 / INPUT</span>
-    </div>
+<section class="card" id="assessment">
+<div class="section-heading">
+<div>
+<p class="eyebrow">NEW ASSESSMENT</p>
+<h2>Customer Information</h2>
+<p>Enter customer details and selected financial information.</p>
+</div>
+<span class="step-badge">01 / INPUT</span>
+</div>
 
-    <form id="predictionForm">
-        <h3 class="form-subheading">Personal Details</h3>
+<form id="predictionForm">
+<h3 class="form-subheading">Personal Details</h3>
+<div class="form-grid">
+<div class="form-group">
+<label for="customer_name">Customer Name</label>
+<input type="text" id="customer_name" value="Guest" maxlength="100">
+</div>
+<div class="form-group">
+<label for="email">Email Address (Optional)</label>
+<input type="email" id="email" placeholder="customer@example.com">
+</div>
+</div>
 
-        <div class="form-grid">
-            <div class="form-group">
-                <label for="customer_name">Customer Name</label>
-                <input type="text" id="customer_name" value="Guest" maxlength="100">
-            </div>
-            <div class="form-group">
-                <label for="email">Email Address (Optional)</label>
-                <input type="email" id="email" placeholder="customer@example.com">
-            </div>
-        </div>
+<div class="divider"></div>
+<h3 class="form-subheading">Credit Information</h3>
+<p class="helper-text">Provide the following 10 selected financial features.</p>
 
-        <div class="divider"></div>
+<div class="form-grid">
+<div class="form-group"><label for="PAY_0">PAY_0</label><input type="number" id="PAY_0" step="any" required></div>
+<div class="form-group"><label for="PAY_2">PAY_2</label><input type="number" id="PAY_2" step="any" required></div>
+<div class="form-group"><label for="LIMIT_BAL">Credit Limit (LIMIT_BAL)</label><input type="number" id="LIMIT_BAL" step="any" required></div>
+<div class="form-group"><label for="PAY_4">PAY_4</label><input type="number" id="PAY_4" step="any" required></div>
+<div class="form-group"><label for="PAY_AMT1">Payment Amount 1</label><input type="number" id="PAY_AMT1" step="any" required></div>
+<div class="form-group"><label for="BILL_AMT1">Bill Amount 1</label><input type="number" id="BILL_AMT1" step="any" required></div>
+<div class="form-group"><label for="PAY_AMT2">Payment Amount 2</label><input type="number" id="PAY_AMT2" step="any" required></div>
+<div class="form-group"><label for="PAY_3">PAY_3</label><input type="number" id="PAY_3" step="any" required></div>
+<div class="form-group"><label for="BILL_AMT2">Bill Amount 2</label><input type="number" id="BILL_AMT2" step="any" required></div>
+<div class="form-group"><label for="PAY_AMT3">Payment Amount 3</label><input type="number" id="PAY_AMT3" step="any" required></div>
+</div>
 
-        <h3 class="form-subheading">Credit Information</h3>
-        <p class="helper-text">Provide the following 10 selected financial features.</p>
-
-        <div class="form-grid">
-            <div class="form-group"><label for="PAY_0">PAY_0</label><input type="number" id="PAY_0" step="any" required></div>
-            <div class="form-group"><label for="PAY_2">PAY_2</label><input type="number" id="PAY_2" step="any" required></div>
-            <div class="form-group"><label for="LIMIT_BAL">Credit Limit (LIMIT_BAL)</label><input type="number" id="LIMIT_BAL" step="any" required></div>
-            <div class="form-group"><label for="PAY_4">PAY_4</label><input type="number" id="PAY_4" step="any" required></div>
-            <div class="form-group"><label for="PAY_AMT1">Payment Amount 1</label><input type="number" id="PAY_AMT1" step="any" required></div>
-            <div class="form-group"><label for="BILL_AMT1">Bill Amount 1</label><input type="number" id="BILL_AMT1" step="any" required></div>
-            <div class="form-group"><label for="PAY_AMT2">Payment Amount 2</label><input type="number" id="PAY_AMT2" step="any" required></div>
-            <div class="form-group"><label for="PAY_3">PAY_3</label><input type="number" id="PAY_3" step="any" required></div>
-            <div class="form-group"><label for="BILL_AMT2">Bill Amount 2</label><input type="number" id="BILL_AMT2" step="any" required></div>
-            <div class="form-group"><label for="PAY_AMT3">Payment Amount 3</label><input type="number" id="PAY_AMT3" step="any" required></div>
-        </div>
-
-        <div class="form-footer">
-            <p>All 10 credit features are required.</p>
-            <button type="submit" id="predictButton">Analyze Credit Risk →</button>
-        </div>
-        <p id="message"></p>
-    </form>
+<div class="form-footer">
+<p>All 10 credit features are required.</p>
+<button type="submit" id="predictButton">Analyze Credit Risk →</button>
+</div>
+<p id="message"></p>
+</form>
 </section>
 
-<!-- RESULT -->
 <section class="card result-card" id="result">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">ASSESSMENT COMPLETE</p>
-            <h2>Prediction Result</h2>
-        </div>
-        <span class="step-badge">02 / RESULT</span>
-    </div>
-    <div id="resultDetails" class="result-details"></div>
+<div class="section-heading">
+<div>
+<p class="eyebrow">ASSESSMENT COMPLETE</p>
+<h2>Prediction Result</h2>
+</div>
+<span class="step-badge">02 / RESULT</span>
+</div>
+<div id="resultDetails" class="result-details"></div>
 </section>
 
-<!-- CUSTOMER RECORDS -->
-<section class="card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">AUDIT & RECORD MANAGEMENT</p>
-            <h2>Customer Records</h2>
-            <p>Previously saved customer assessments retrieved from MySQL.</p>
-        </div>
-        <button type="button" class="secondary-button" id="historyButton">Refresh Records ↻</button>
-    </div>
+<section class="card" id="records">
+<div class="section-heading">
+<div>
+<p class="eyebrow">CUSTOMER RECORD MANAGEMENT</p>
+<h2>Customer Records</h2>
+<p>Previously saved customer assessments retrieved from MySQL.</p>
+</div>
+<button type="button" class="secondary-button" id="historyButton">Refresh Records ↻</button>
+</div>
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Customer</th>
-                    <th>Probability</th>
-                    <th>Decision</th>
-                    <th>Model</th>
-                    <th>Date</th>
-                </tr>
-            </thead>
-            <tbody id="historyBody">
-                <tr><td colspan="6">Click Refresh Records to load records.</td></tr>
-            </tbody>
-        </table>
-    </div>
+<div class="table-wrapper">
+<table>
+<thead><tr>
+<th>ID</th><th>Customer</th><th>Probability</th><th>Decision</th><th>Model</th><th>Date</th>
+</tr></thead>
+<tbody id="historyBody">
+<tr><td colspan="6">Click Refresh Records to load records.</td></tr>
+</tbody>
+</table>
+</div>
 </section>
 
 <section class="card">
-    <p class="eyebrow">DECISION POLICY</p>
-    <h2>Risk Classification Policy</h2>
-    <div class="summary-grid">
-        <div class="info-card">
-            <span>Below 31%</span>
-            <strong style="color:#267454">No Default</strong>
-            <p>Prediction probability is below the selected decision threshold.</p>
-        </div>
-        <div class="info-card">
-            <span>31% or Above</span>
-            <strong style="color:#a63d2b">Potential Default</strong>
-            <p>Prediction probability meets or exceeds the selected decision threshold.</p>
-        </div>
-        <div class="info-card">
-            <span>Human Oversight</span>
-            <strong>Required</strong>
-            <p>Predictions support assessment; they do not automatically approve or reject loans.</p>
-        </div>
-    </div>
+<p class="eyebrow">DECISION POLICY</p>
+<h2>Risk Classification Policy</h2>
+<div class="summary-grid">
+<div class="info-card">
+<span>Below 31%</span>
+<strong style="color:#267454">No Default</strong>
+<p>Prediction probability is below the selected decision threshold.</p>
+</div>
+<div class="info-card">
+<span>31% or Above</span>
+<strong style="color:#a63d2b">Potential Default</strong>
+<p>Prediction probability meets or exceeds the selected decision threshold.</p>
+</div>
+<div class="info-card">
+<span>Human Oversight</span>
+<strong>Required</strong>
+<p>Predictions support assessment; they do not automatically approve or reject loans.</p>
+</div>
+</div>
 </section>
 
-<footer>
-    <p>CreditRisk — Cost-Sensitive Credit Default Prediction System</p>
-    <span>FastAPI · MySQL · Random Forest · Render</span>
+<footer id="system-info">
+<p>CreditRisk — Cost-Sensitive Credit Default Prediction System</p>
+<span>System Technology: FastAPI · MySQL · Random Forest · Render</span>
 </footer>
 
 </main>
@@ -396,149 +359,194 @@ footer span{display:block;margin-top:7px}
 "use strict";
 
 const THRESHOLD=31;
-const COLORS={potential:"#d97757",safe:"#397b70",bar:"#527b91",grid:"#e8edf0",text:"#687580"};
+const COLORS={
+potential:"#d97757",
+safe:"#397b70",
+bar:"#527b91",
+grid:"#e8edf0",
+text:"#687580"
+};
 
 function getProbability(item){
-    const value=Number(item.default_probability??item.probability);
-    if(!Number.isFinite(value))return null;
-    return value<=1?value*100:value;
+const value=Number(item.default_probability??item.probability);
+if(!Number.isFinite(value))return null;
+return value<=1?value*100:value;
 }
 
 function getName(item){
-    return item.customer_name||item.name||"Customer";
+return item.customer_name||item.name||"Customer";
 }
 
 function renderPredictionGraph(stats){
-    const target=document.getElementById("predictionGraph");
-    const potential=Number(stats.potential_defaults)||0;
-    const safe=Number(stats.no_defaults)||0;
-    const total=potential+safe;
+const target=document.getElementById("predictionGraph");
+const potential=Number(stats.potential_defaults)||0;
+const safe=Number(stats.no_defaults)||0;
+const total=potential+safe;
 
-    if(!total){target.innerHTML='<span class="graph-empty">No prediction data available.</span>';return;}
+if(!total){
+target.innerHTML='<span class="graph-empty">No prediction data available.</span>';
+return;
+}
 
-    const r=72,c=2*Math.PI*r;
-    const a=c*potential/total,b=c-a;
+const r=72,c=2*Math.PI*r;
+const a=c*potential/total,b=c-a;
 
-    target.innerHTML=`<svg viewBox="0 0 240 210" role="img" aria-label="Prediction distribution">
-    <circle cx="120" cy="100" r="${r}" fill="none" stroke="${COLORS.safe}" stroke-width="25"/>
-    <circle cx="120" cy="100" r="${r}" fill="none" stroke="${COLORS.potential}" stroke-width="25" stroke-dasharray="${a} ${b}" transform="rotate(-90 120 100)"/>
-    <text x="120" y="98" text-anchor="middle" font-size="27" font-weight="bold" fill="#34414c">${total}</text>
-    <text x="120" y="118" text-anchor="middle" font-size="11" fill="${COLORS.text}">Predictions</text>
-    </svg>
-    <div style="font-size:12px;text-align:center">Potential Default: ${potential} | No Default: ${safe}</div>`;
+target.innerHTML=`
+<svg viewBox="0 0 240 210" role="img" aria-label="Prediction distribution">
+<circle cx="120" cy="100" r="${r}" fill="none" stroke="${COLORS.safe}" stroke-width="25"/>
+<circle cx="120" cy="100" r="${r}" fill="none" stroke="${COLORS.potential}" stroke-width="25" stroke-dasharray="${a} ${b}" transform="rotate(-90 120 100)"/>
+<text x="120" y="98" text-anchor="middle" font-size="27" font-weight="bold" fill="#34414c">${total}</text>
+<text x="120" y="118" text-anchor="middle" font-size="11" fill="${COLORS.text}">Predictions</text>
+</svg>
+<div style="font-size:12px;text-align:center">Potential Default: ${potential} | No Default: ${safe}</div>`;
 }
 
 function renderRiskGraph(history){
-    const target=document.getElementById("riskGraph");
-    const labels=["0-20","21-40","41-60","61-80","81-100"];
-    const counts=[0,0,0,0,0];
+const target=document.getElementById("riskGraph");
+const labels=["0-20","21-40","41-60","61-80","81-100"];
+const counts=[0,0,0,0,0];
 
-    history.forEach(item=>{
-        const p=getProbability(item);
-        if(p===null||p<0||p>100)return;
-        if(p<=20)counts[0]++;
-        else if(p<=40)counts[1]++;
-        else if(p<=60)counts[2]++;
-        else if(p<=80)counts[3]++;
-        else counts[4]++;
-    });
+history.forEach(item=>{
+const p=getProbability(item);
+if(p===null||p<0||p>100)return;
+if(p<=20)counts[0]++;
+else if(p<=40)counts[1]++;
+else if(p<=60)counts[2]++;
+else if(p<=80)counts[3]++;
+else counts[4]++;
+});
 
-    const max=Math.max(1,...counts);
-    let bars="";
-    counts.forEach((n,i)=>{
-        const x=15+i*46,h=n/max*135,y=180-h;
-        bars+=`<rect x="${x}" y="${y}" width="27" height="${h}" rx="4" fill="${COLORS.bar}"/>
-        <text x="${x+13}" y="${y-6}" text-anchor="middle" class="graph-value">${n}</text>
-        <text x="${x+13}" y="199" text-anchor="middle" class="graph-label">${labels[i]}%</text>`;
-    });
+const max=Math.max(1,...counts);
+let bars="";
 
-    target.innerHTML=`<svg viewBox="0 0 250 215" role="img" aria-label="Risk distribution">
-    <line x1="8" y1="180" x2="245" y2="180" stroke="${COLORS.grid}"/>${bars}</svg>`;
+counts.forEach((n,i)=>{
+const x=15+i*46,h=n/max*135,y=180-h;
+bars+=`
+<rect x="${x}" y="${y}" width="27" height="${h}" rx="4" fill="${COLORS.bar}"/>
+<text x="${x+13}" y="${y-6}" text-anchor="middle" class="graph-value">${n}</text>
+<text x="${x+13}" y="199" text-anchor="middle" class="graph-label">${labels[i]}%</text>`;
+});
+
+target.innerHTML=`
+<svg viewBox="0 0 250 215" role="img" aria-label="Risk distribution">
+<line x1="8" y1="180" x2="245" y2="180" stroke="${COLORS.grid}"/>
+${bars}
+</svg>`;
 }
 
 function renderPerformanceGraph(){
-    const target=document.getElementById("performanceGraph");
-    const metrics=[["Accuracy",58.5],["Precision",32.78],["Recall",83.42],["F1 Score",47.07],["ROC-AUC",77.43],["PR-AUC",55.13]];
-    let rows="";
-    metrics.forEach((m,i)=>{
-        const y=20+i*32,w=m[1]*1.25;
-        rows+=`<text x="2" y="${y+12}" class="graph-label">${m[0]}</text>
-        <rect x="82" y="${y}" width="125" height="15" rx="3" fill="${COLORS.grid}"/>
-        <rect x="82" y="${y}" width="${w}" height="15" rx="3" fill="${COLORS.bar}"/>
-        <text x="212" y="${y+12}" class="graph-value">${m[1]}%</text>`;
-    });
-    target.innerHTML=`<svg viewBox="0 0 270 215" role="img" aria-label="Model performance">${rows}</svg>`;
+const target=document.getElementById("performanceGraph");
+const metrics=[
+["Accuracy",58.5],
+["Precision",32.78],
+["Recall",83.42],
+["F1 Score",47.07],
+["ROC-AUC",77.43],
+["PR-AUC",55.13]
+];
+
+let rows="";
+
+metrics.forEach((m,i)=>{
+const y=20+i*32,w=m[1]*1.25;
+rows+=`
+<text x="2" y="${y+12}" class="graph-label">${m[0]}</text>
+<rect x="82" y="${y}" width="125" height="15" rx="3" fill="${COLORS.grid}"/>
+<rect x="82" y="${y}" width="${w}" height="15" rx="3" fill="${COLORS.bar}"/>
+<text x="212" y="${y+12}" class="graph-value">${m[1]}%</text>`;
+});
+
+target.innerHTML=`
+<svg viewBox="0 0 270 215" aria-label="Model performance">
+${rows}
+</svg>`;
 }
 
 function renderAlerts(history){
-    const target=document.getElementById("alertList");
-    const alerts=history.filter(item=>{
-        const p=getProbability(item);
-        return p!==null&&p>=THRESHOLD;
-    });
+const target=document.getElementById("alertList");
 
-    if(!alerts.length){
-        target.innerHTML='<div class="alert-item">No Potential Default alerts in the saved records.</div>';
-        return;
-    }
+const alerts=history.filter(item=>{
+const p=getProbability(item);
+return p!==null&&p>=THRESHOLD;
+});
 
-    target.innerHTML=alerts.map(item=>{
-        const p=getProbability(item);
-        return `<div class="alert-item">
-        <strong>${escapeHTML(getName(item))} <span class="pill pill-high">POTENTIAL DEFAULT</span></strong>
-        <span>Estimated default probability: ${p.toFixed(2)}% · Officer review recommended.</span>
-        </div>`;
-    }).join("");
+if(!alerts.length){
+target.innerHTML='<div class="alert-item">No Potential Default alerts in the saved records.</div>';
+return;
+}
+
+target.innerHTML=alerts.map(item=>{
+const p=getProbability(item);
+return `
+<div class="alert-item">
+<strong>${escapeHTML(getName(item))} <span class="pill pill-high">POTENTIAL DEFAULT</span></strong>
+<span>Estimated default probability: ${p.toFixed(2)}% · Further review recommended.</span>
+</div>`;
+}).join("");
 }
 
 function escapeHTML(value){
-    return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+return String(value).replace(/[&<>"']/g,ch=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[ch]));
 }
 
 async function loadAnalytics(){
-    try{
-        const [s,h]=await Promise.all([
-            fetch("/dashboard-stats",{cache:"no-store"}),
-            fetch("/prediction-history",{cache:"no-store"})
-        ]);
-        if(!s.ok||!h.ok)throw new Error("Dashboard data unavailable");
+try{
+const [s,h]=await Promise.all([
+fetch("https://creditdefaultai.onrender.com/dashboard-stats",{cache:"no-store"}),
+fetch("https://creditdefaultai.onrender.com/prediction-history",{cache:"no-store"})
+]);
 
-        const stats=await s.json();
-        const raw=await h.json();
-        const history=Array.isArray(raw)?raw:(raw.records||raw.history||[]);
+if(!s.ok||!h.ok)throw new Error("Dashboard data unavailable");
 
-        renderPredictionGraph(stats);
-        renderRiskGraph(history);
-        renderAlerts(history);
-        renderPerformanceGraph();
-    }catch(error){
-        console.error("Dashboard analytics:",error);
-        document.getElementById("predictionGraph").innerHTML='<span class="graph-empty">Unable to load data.</span>';
-        document.getElementById("riskGraph").innerHTML='<span class="graph-empty">Unable to load data.</span>';
-        document.getElementById("alertList").innerHTML='<span class="graph-empty">Unable to load alerts.</span>';
-        renderPerformanceGraph();
-    }
+const stats=await s.json();
+const raw=await h.json();
+const history=Array.isArray(raw)?raw:(raw.records||raw.history||[]);
+
+renderPredictionGraph(stats);
+renderRiskGraph(history);
+renderAlerts(history);
+renderPerformanceGraph();
+
+}catch(error){
+console.error("Dashboard analytics:",error);
+
+document.getElementById("predictionGraph").innerHTML='<span class="graph-empty">Unable to load data.</span>';
+document.getElementById("riskGraph").innerHTML='<span class="graph-empty">Unable to load data.</span>';
+document.getElementById("alertList").innerHTML='<span class="graph-empty">Unable to load alerts.</span>';
+
+renderPerformanceGraph();
+}
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
-    loadAnalytics();
+loadAnalytics();
 
-    const historyButton=document.getElementById("historyButton");
-    if(historyButton){
-        historyButton.addEventListener("click",()=>{
-            setTimeout(loadAnalytics,1000);
-        });
-    }
+const historyButton=document.getElementById("historyButton");
 
-    const form=document.getElementById("predictionForm");
-    if(form){
-        form.addEventListener("submit",()=>{
-            setTimeout(loadAnalytics,3000);
-        });
-    }
+if(historyButton){
+historyButton.addEventListener("click",()=>{
+setTimeout(loadAnalytics,1000);
 });
+}
+
+const form=document.getElementById("predictionForm");
+
+if(form){
+form.addEventListener("submit",()=>{
+setTimeout(loadAnalytics,3000);
+});
+}
+});
+
 })();
 </script>
 
 </body>
 </html>
+```

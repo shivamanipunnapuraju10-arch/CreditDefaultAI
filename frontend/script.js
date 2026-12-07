@@ -2,7 +2,7 @@
 // CreditRisk - Frontend JavaScript
 // ==========================================
 
-const API_BASE = "";
+const API_BASE = "https://creditdefaultai.onrender.com";
 
 // All 10 model features
 const FEATURES = [
